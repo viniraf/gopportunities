@@ -8,8 +8,6 @@ import (
 	"github.com/viniraf/gopportunities/schemas"
 )
 
-// @BasePath /api/vi
-
 // @Summary Delete Opportunity
 // @Description Delete a job opportunity
 // @Tags Opportunities

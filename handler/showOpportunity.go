@@ -7,8 +7,6 @@ import (
 	"github.com/viniraf/gopportunities/schemas"
 )
 
-// @BasePath /api/vi
-
 // @Summary Show Opportunity
 // @Description Show a job opportunity
 // @Tags Opportunities

@@ -7,8 +7,6 @@ import (
 	"github.com/viniraf/gopportunities/schemas"
 )
 
-// @BasePath /api/vi
-
 // @Summary Update Opportunity
 // @Description Update a job opportunity
 // @Tags Opportunities
@@ -16,7 +14,7 @@ import (
 // @Produce json
 // @Param id query string true "Opportunity Identification"
 // @Param opportunity body UpdateOpportunityRequest true "Opportunity data to Update"
-// @Sucess 200 {object} UpdateOpportunityResponse
+// @Success 200 {object} UpdateOpportunityResponse
 // @Failure 400 {object} ErrorResponse
 // @Failure 404 {object} ErrorResponse
 // @Failure 500 {object} ErrorResponse

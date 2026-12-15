@@ -109,6 +109,12 @@ const docTemplate = `{
                     }
                 ],
                 "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/handler.UpdateOpportunityResponse"
+                        }
+                    },
                     "400": {
                         "description": "Bad Request",
                         "schema": {
@@ -216,22 +222,28 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "company": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Example Company"
                 },
                 "link": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "https://example.com/jobs/go"
                 },
                 "location": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Remote"
                 },
                 "remote": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "example": true
                 },
                 "role": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Go Developer"
                 },
                 "salary": {
-                    "type": "integer"
+                    "type": "integer",
+                    "example": 8000
                 }
             }
         },
@@ -297,22 +309,39 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "company": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Example Company"
                 },
                 "link": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "https://example.com/jobs/go"
                 },
                 "location": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Remote"
                 },
                 "remote": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "example": false
                 },
                 "role": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Senior Go Developer"
                 },
                 "salary": {
-                    "type": "integer"
+                    "type": "integer",
+                    "example": 9000
+                }
+            }
+        },
+        "handler.UpdateOpportunityResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/schemas.OpportunityResponse"
+                },
+                "message": {
+                    "type": "string"
                 }
             }
         },
@@ -356,12 +385,12 @@ const docTemplate = `{
 
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
-	Version:          "",
+	Version:          "1.0",
 	Host:             "",
-	BasePath:         "",
-	Schemes:          []string{},
-	Title:            "",
-	Description:      "",
+	BasePath:         "/api/v1",
+	Schemes:          []string{"http"},
+	Title:            "gopportunities API",
+	Description:      "REST API for registering and managing job opportunities.",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",
