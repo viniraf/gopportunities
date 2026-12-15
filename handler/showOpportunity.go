@@ -7,6 +7,18 @@ import (
 	"github.com/viniraf/gopportunities/schemas"
 )
 
+// @BasePath /api/vi
+
+// @Summary Show Opportunity
+// @Description Show a job opportunity
+// @Tags Opportunities
+// Accept json
+// @Produce json
+// @Param id query string true "Opportunity identification"
+// @Success 200 {object} ShowOpportunityResponse
+// @Failure 400 {object} ErrorResponse
+// @Failure 404 {object} ErrorResponse
+// @Router /opportunity [get]
 func ShowOpportunityHandler(context *gin.Context) {
 	id := context.Query("id")
 
