@@ -7,6 +7,16 @@ import (
 	"github.com/viniraf/gopportunities/schemas"
 )
 
+// @BasePath /api/vi
+
+// @Summary List Opportunities
+// @Description List all job opportunities
+// @Tags Opportunities
+// Accept json
+// @Produce json
+// @Success 200 {object} ListOpportunitiesResponse
+// @Failure 500 {object} ErrorResponse
+// @Router /opportunities [get]
 func ListOpportunitiesHandler(context *gin.Context) {
 	opportunities := []schemas.Opportunity{}
 

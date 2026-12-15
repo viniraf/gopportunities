@@ -35,6 +35,15 @@ definitions:
       message:
         type: string
     type: object
+  handler.ListOpportunitiesResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/schemas.OpportunityResponse'
+        type: array
+      message:
+        type: string
+    type: object
   handler.ShowOpportunityResponse:
     properties:
       data:
@@ -68,6 +77,23 @@ definitions:
 info:
   contact: {}
 paths:
+  /opportunities:
+    get:
+      description: List all job opportunities
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ListOpportunitiesResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: List Opportunities
+      tags:
+      - Opportunities
   /opportunity:
     delete:
       description: Delete a job opportunity

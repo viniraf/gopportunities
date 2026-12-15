@@ -45,3 +45,8 @@ type ShowOpportunityResponse struct {
 	Message string                      `json:"message"`
 	Data    schemas.OpportunityResponse `json:"data"`
 }
+
+type ListOpportunitiesResponse struct {
+	Message string                        `json:"message"`
+	Data    []schemas.OpportunityResponse `json:"data"`
+}
