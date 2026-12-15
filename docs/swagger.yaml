@@ -51,6 +51,21 @@ definitions:
       message:
         type: string
     type: object
+  handler.UpdateOpportunityRequest:
+    properties:
+      company:
+        type: string
+      link:
+        type: string
+      location:
+        type: string
+      remote:
+        type: boolean
+      role:
+        type: string
+      salary:
+        type: integer
+    type: object
   schemas.OpportunityResponse:
     properties:
       DeletedAt:
@@ -172,6 +187,38 @@ paths:
           schema:
             $ref: '#/definitions/handler.ErrorResponse'
       summary: Create Opportunity
+      tags:
+      - Opportunities
+    put:
+      description: Update a job opportunity
+      parameters:
+      - description: Opportunity Identification
+        in: query
+        name: id
+        required: true
+        type: string
+      - description: Opportunity data to Update
+        in: body
+        name: opportunity
+        required: true
+        schema:
+          $ref: '#/definitions/handler.UpdateOpportunityRequest'
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Update Opportunity
       tags:
       - Opportunities
 swagger: "2.0"
